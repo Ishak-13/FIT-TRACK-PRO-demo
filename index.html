@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Gym Diet Planner & Tracker</title>
+    <style>
+        :root {
+            --primary: #1D9E75;
+            --primary-hover: #15805e;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --border: #E5E7EB;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --info: #3B82F6;
+            --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-muted {
+            color: var(--text-secondary);
+        }
+
+        /* Forms & Buttons */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #E5E7EB;
+            color: var(--text-primary);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-block {
+            width: 100%;
+            display: block;
+            padding: 12px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* Layout Utilities */
+        .flex {
+            display: flex;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .gap-1 {
+            gap: 0.25rem;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-3 {
+            gap: 1rem;
+        }
+
+        .gap-4 {
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 0.25rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mt-2 {
+            margin-top: 0.5rem;
+        }
+
+        .mt-3 {
+            margin-top: 1rem;
+        }
+
+        .mt-4 {
+            margin-top: 1.5rem;
+        }
+
+        .p-4 {
+            padding: 1rem;
+        }
+
+        /* App Structure */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--card-bg);
+            padding: 15px 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg);
+            color: var(--text-primary);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .panel {
+            display: none;
+            padding: 20px;
+            flex: 1;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* Mobile Panel Style */
+        .panel-mobile {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--bg);
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            min-height: calc(100vh - 70px);
+            padding-bottom: 60px;
+            position: relative;
+        }
+
+        .mobile-header {
+            background: var(--card-bg);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .mobile-content {
+            padding: 20px;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            overflow-x: auto;
+            scrollbar-width: none;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            white-space: nowrap;
+        }
+
+        .tab {
+            padding: 15px 0;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Mobile Bottom Tabs */
+        .mobile-tabs {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid var(--border);
+            z-index: 20;
+        }
+
+        .mobile-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .mobile-tab.active {
+            color: var(--primary);
+        }
+
+        .mobile-tab-icon {
+            font-size: 1.25rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* UI Components */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .avatar-lg {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .badge-warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .badge-danger {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .badge-info {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        /* Progress Bars */
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: var(--bg);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .bg-primary {
+            background: var(--primary);
+        }
+
+        .bg-info {
+            background: var(--info);
+        }
+
+        .bg-warning {
+            background: var(--warning);
+        }
+
+        .bg-danger {
+            background: var(--danger);
+        }
+
+        /* Calorie Ring (Simplified with conic-gradient) */
+        .calorie-ring-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .calorie-ring {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 76%, var(--bg) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .calorie-ring::before {
+            content: '';
+            width: 140px;
+            height: 140px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .calorie-ring-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .calorie-ring-val {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .calorie-ring-lbl {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Water Glasses */
+        .water-glasses {
+            display: flex;
+            gap: 8px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .glass {
+            transition: transform 0.2s;
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        .glass:hover {
+            transform: scale(1.1);
+        }
+
+        .glass.filled {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        /* Checklists */
+        .checklist-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .check-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .check-btn.done {
+            background: #D1FAE5;
+            color: #065F46;
+            border-color: #065F46;
+        }
+
+        /* Accordions */
+        .accordion {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .accordion-header {
+            padding: 15px;
+            background: var(--card-bg);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: #F9FAFB;
+        }
+
+        .accordion-content {
+            padding: 15px;
+            background: var(--card-bg);
+            display: none;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .accordion.open .accordion-content {
+            display: block;
+        }
+
+        .accordion.open .accordion-header {
+            background: #F9FAFB;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+
+        .accordion.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            background: #F9FAFB;
+        }
+
+        tbody tr:hover {
+            background: #F9FAFB;
+        }
+
+        /* Bar Chart (CSS based) */
+        .chart-container {
+            height: 150px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .chart-bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .chart-bar {
+            width: 100%;
+            background: var(--primary);
+            border-radius: 4px 4px 0 0;
+            min-width: 20px;
+            transition: height 0.5s;
+            opacity: 0.8;
+        }
+
+        .chart-bar:hover {
+            opacity: 1;
+        }
+
+        .chart-lbl {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Search & Dropdowns */
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 50;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .search-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-item:hover {
+            background: var(--bg);
+        }
+
+        /* Modals & Toasts */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+
+        .modal {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #334155;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Grid */
+        .stat-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-lbl {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* List Items */
+        .client-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .client-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .client-info {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Specific Utilities */
+        .hide {
+            display: none !important;
+        }
+
+        .interactive-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .interactive-area:hover {
+            border-color: var(--primary);
+            background: #F0FDF4;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .top-nav {
+                display: none;
+            }
+
+            /* Mobile might use a different nav approach or hamburger, but for demo we will keep it simple */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">💪 FitTrack Pro</div>
+            <div class="top-nav" id="main-nav">
+                <button class="nav-btn active" onclick="switchPanel('panel-client', this)">Client App</button>
+                <button class="nav-btn" onclick="switchPanel('panel-trainer', this)">Trainer Dashboard</button>
+                <button class="nav-btn" onclick="switchPanel('panel-admin', this)">Admin Dashboard</button>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- PANEL 1: CLIENT APP -->
+        <!-- ========================================== -->
+        <div id="panel-client" class="panel active" style="padding: 0; background: #e2e8f0;">
+            <div class="panel-mobile">
+                <div class="mobile-header flex-between">
+                    <div class="font-bold">Good morning, Arjun 💪</div>
+                    <div class="avatar" style="width:36px;height:36px;font-size:1rem;">AR</div>
+                </div>
+
+                <div class="mobile-content">
+                    <!-- CLIENT HOME -->
+                    <div id="client-home" class="tab-content active">
+                        <div class="card text-center">
+                            <h3>Today's Calories</h3>
+                            <div class="calorie-ring-container">
+                                <div class="calorie-ring">
+                                    <div class="calorie-ring-content">
+                                        <div class="calorie-ring-val">1840</div>
+                                        <div class="calorie-ring-lbl">/ 2400 kcal</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm">560 kcal remaining</p>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="mb-3">Macros</h3>
+                            <div class="progress-label"><span>Protein</span><span>142g / 180g</span></div>
+                            <div class="progress-container">
+                                <div class="progress-bar bg-primary" style="width: 78%"></div>
+                            </div>
+
+                            <div class="progress-label mt-2"><span>Carbs</span><span>195g / 300g</span></div>
+                            <div class="progress-container">
+                                <div class="progress-bar bg-info" style="width: 65%"></div>
+                            </div>
+
+                            <div class="progress-label mt-2"><span>Fats</span><span>44g / 80g</span></div>
+                            <div class="progress-container">
+                                <div class="progress-bar bg-warning" style="width: 55%"></div>
+                            </div>
+
+                            <div class="progress-label mt-2"><span>Sugar</span><span>22g / 50g</span></div>
+                            <div class="progress-container">
+                                <div class="progress-bar bg-danger" style="width: 44%"></div>
+                            </div>
+                        </div>
+
+                        <div class="card text-center">
+                            <div class="flex-between mb-2">
+                                <h3>Hydration</h3>
+                                <span class="badge badge-info">5/8 Glasses</span>
+                            </div>
+                            <div class="water-glasses" id="water-tracker">
+                                <span class="glass filled">💧</span>
+                                <span class="glass filled">💧</span>
+                                <span class="glass filled">💧</span>
+                                <span class="glass filled">💧</span>
+                                <span class="glass filled">💧</span>
+                                <span class="glass">💧</span>
+                                <span class="glass">💧</span>
+                                <span class="glass">💧</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="flex-between mb-3">
+                                <h3>Daily Checklist</h3>
+                                <span class="badge badge-warning">12 Days 🔥</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div>
+                                    <div class="font-bold">Whey Protein</div>
+                                    <div class="text-xs text-muted">Post workout</div>
+                                </div>
+                                <button class="check-btn" onclick="toggleCheck(this)">Mark Done</button>
+                            </div>
+                            <div class="checklist-item">
+                                <div>
+                                    <div class="font-bold">Creatine</div>
+                                    <div class="text-xs text-muted">Morning</div>
+                                </div>
+                                <button class="check-btn done" onclick="toggleCheck(this)">Done ✓</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="mb-3">Achievements</h3>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="badge badge-success">🏆 First Log</span>
+                                <span class="badge badge-warning">🔥 7 Day Streak</span>
+                                <span class="badge badge-info">💧 Hydration Hero</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLIENT FOOD LOG -->
+                    <div id="client-food" class="tab-content">
+                        <div class="grid-3 mb-3">
+                            <button class="btn-primary flex-center text-xs" style="padding:8px"
+                                onclick="showFoodSearch()">🔍 Search</button>
+                            <button class="btn-outline flex-center text-xs" style="padding:8px"
+                                onclick="showFoodPhoto()">📸 Photo</button>
+                            <button class="btn-outline flex-center text-xs" style="padding:8px"
+                                onclick="showFoodScan()">🏷️ Scan</button>
+                        </div>
+
+                        <!-- Search Area -->
+                        <div id="food-search-area" class="search-wrapper hide">
+                            <input type="text" id="food-search-input" placeholder="Search foods (e.g. Chicken, Rice)..."
+                                oninput="filterFood()">
+                            <div id="food-search-results" class="search-results">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- AI/Scanner Result Area -->
+                        <div id="food-ai-area" class="card hide mb-3" style="border: 2px solid var(--primary)">
+                            <div class="flex-between mb-2">
+                                <h4 id="ai-title">AI Result</h4>
+                                <span class="text-xs">✨ AI</span>
+                            </div>
+                            <p id="ai-desc" class="text-sm mb-3">Detected item details</p>
+                            <button class="btn-primary btn-block text-sm" onclick="addLoggedFood()">Add to Log</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="flex-between mb-3">
+                                <h3>Today's Log</h3>
+                                <span class="font-bold text-primary">1840 kcal</span>
+                            </div>
+
+                            <div class="checklist-item">
+                                <div>
+                                    <div class="font-bold">Oats & Banana</div>
+                                    <div class="text-xs text-muted">Breakfast • 478 kcal</div>
+                                </div>
+                                <span class="text-sm">18g P</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div>
+                                    <div class="font-bold">Chicken Breast & Brown Rice</div>
+                                    <div class="text-xs text-muted">Lunch • 546 kcal</div>
+                                </div>
+                                <span class="text-sm">45g P</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div>
+                                    <div class="font-bold">Amul Whey Protein</div>
+                                    <div class="text-xs text-muted">Snack • 120 kcal</div>
+                                </div>
+                                <span class="text-sm">24g P</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div>
+                                    <div class="font-bold">Paneer Curry & Roti</div>
+                                    <div class="text-xs text-muted">Dinner • 696 kcal</div>
+                                </div>
+                                <span class="text-sm">32g P</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLIENT WORKOUT -->
+                    <div id="client-workout" class="tab-content">
+                        <div class="card bg-primary text-white mb-3" style="background: var(--primary);">
+                            <h2 style="color:white">Weekly Plan</h2>
+                            <p style="color:#e2e8f0; margin-bottom:0">Assigned by: Trainer Ravi</p>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Mon: Chest & Triceps</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul style="padding-left: 20px; line-height: 1.8;">
+                                    <li>Bench Press — 4 sets × 10 reps</li>
+                                    <li>Incline DB Press — 3 sets × 12 reps</li>
+                                    <li>Tricep Dips — 3 sets × 15 reps</li>
+                                </ul>
+                                <button class="btn-primary btn-block mt-3"
+                                    onclick="showToast('Workout marked as completed!')">Mark Complete</button>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Tue: Back & Biceps</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul style="padding-left: 20px; line-height: 1.8;">
+                                    <li>Deadlift — 4 sets × 8 reps</li>
+                                    <li>Pull-ups — 3 sets × 10 reps</li>
+                                    <li>Barbell Curl — 3 sets × 12 reps</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Wed: Legs</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul style="padding-left: 20px; line-height: 1.8;">
+                                    <li>Squats — 4 sets × 10 reps</li>
+                                    <li>Leg Press — 3 sets × 15 reps</li>
+                                    <li>Leg Curl — 3 sets × 12 reps</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Thu: Shoulders</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul style="padding-left: 20px; line-height: 1.8;">
+                                    <li>OHP — 4 sets × 10 reps</li>
+                                    <li>Lateral Raise — 3 sets × 15 reps</li>
+                                    <li>Face Pull — 3 sets × 15 reps</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Fri: Arms</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul style="padding-left: 20px; line-height: 1.8;">
+                                    <li>EZ Bar Curl — 4 sets × 12 reps</li>
+                                    <li>Skull Crushers — 3 sets × 12 reps</li>
+                                    <li>Hammer Curl — 3 sets × 15 reps</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accordion">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Sat: Cardio + Core</span>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <ul style="padding-left: 20px; line-height: 1.8;">
+                                    <li>Treadmill — 20 mins</li>
+                                    <li>Plank — 3 sets × 60s</li>
+                                    <li>Crunches — 3 sets × 20 reps</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card text-center" style="background:#f1f5f9; border:none;">
+                            <h4 class="mb-1">Sun: Rest Day 🛌</h4>
+                            <p class="text-sm mb-0">Recover and hydrate!</p>
+                        </div>
+                    </div>
+
+                    <!-- CLIENT PROGRESS -->
+                    <div id="client-progress" class="tab-content">
+                        <div class="card">
+                            <h3>Body Measurements</h3>
+                            <div class="grid-2 mt-3">
+                                <div class="stat-card">
+                                    <div class="stat-lbl">Weight</div>
+                                    <div class="font-bold text-primary">72.0 kg</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-lbl">Chest</div>
+                                    <div class="font-bold">96 cm</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-lbl">Waist</div>
+                                    <div class="font-bold">80 cm</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-lbl">Arms</div>
+                                    <div class="font-bold">34 cm</div>
+                                </div>
+                            </div>
+                            <div class="stat-card mt-3">
+                                <div class="stat-lbl">Thighs</div>
+                                <div class="font-bold">54 cm</div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Calorie History</h3>
+                            <div class="chart-container">
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" style="height: 80%" title="2200 kcal"></div>
+                                    <div class="chart-lbl">Mon</div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" style="height: 85%" title="2350 kcal"></div>
+                                    <div class="chart-lbl">Tue</div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" style="height: 90%" title="2400 kcal"></div>
+                                    <div class="chart-lbl">Wed</div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" style="height: 60%" title="1800 kcal"></div>
+                                    <div class="chart-lbl">Thu</div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" style="height: 88%" title="2380 kcal"></div>
+                                    <div class="chart-lbl">Fri</div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar bg-danger" style="height: 100%" title="2800 kcal"></div>
+                                    <div class="chart-lbl">Sat</div>
+                                </div>
+                                <div class="chart-bar-wrapper">
+                                    <div class="chart-bar" style="height: 70%" title="1840 kcal"></div>
+                                    <div class="chart-lbl">Sun</div>
+                                </div>
+                            </div>
+                            <div class="text-center text-xs mt-2 text-muted">Goal: 2400 kcal/day</div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Weight Trend</h3>
+                            <div class="flex-between mt-3 mb-2 pb-2" style="border-bottom: 1px solid var(--border)">
+                                <span class="text-muted">Week 1</span><span class="font-bold">70.5 kg</span>
+                            </div>
+                            <div class="flex-between mb-2 pb-2" style="border-bottom: 1px solid var(--border)">
+                                <span class="text-muted">Week 2</span><span class="font-bold">71.0 kg</span>
+                            </div>
+                            <div class="flex-between mb-2 pb-2" style="border-bottom: 1px solid var(--border)">
+                                <span class="text-muted">Week 3</span><span class="font-bold">71.6 kg</span>
+                            </div>
+                            <div class="flex-between text-primary">
+                                <span class="font-bold">Week 4</span><span class="font-bold">72.0 kg ↑</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLIENT PROFILE -->
+                    <div id="client-profile" class="tab-content">
+                        <div class="card text-center">
+                            <div class="avatar avatar-lg">AR</div>
+                            <h2>Arjun Reddy</h2>
+                            <p class="mb-2">Muscle Gain Goal</p>
+                            <div class="flex-center gap-3 text-sm text-muted mb-4">
+                                <span>23 Yrs</span>•<span>72 kg</span>•<span>175 cm</span>
+                            </div>
+
+                            <div class="p-3 bg-primary text-white" style="border-radius:8px; margin-bottom: 20px;">
+                                <div class="flex-between mb-1">
+                                    <span>Subscription</span>
+                                    <span class="badge" style="background:rgba(255,255,255,0.2);">Active</span>
+                                </div>
+                                <div class="text-xs text-left">Expires: 30 Jun 2025</div>
+                            </div>
+
+                            <div class="card"
+                                style="box-shadow:none; border: 1px solid var(--border); margin-bottom: 0;">
+                                <div class="text-left mb-3">
+                                    <span class="text-xs text-muted block">Assigned Trainer</span>
+                                    <div class="font-bold">Ravi Kumar</div>
+                                </div>
+                                <div class="grid-2">
+                                    <button class="btn-outline" onclick="showToast('Calling +91 9876543210...')">📞
+                                        Call</button>
+                                    <button class="btn-primary" style="background:#25D366"
+                                        onclick="showToast('Opening WhatsApp...')">💬 WhatsApp</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile-tabs">
+                    <div class="mobile-tab active" onclick="switchMobileTab('client-home', this)">
+                        <span class="mobile-tab-icon">🏠</span><span>Home</span>
+                    </div>
+                    <div class="mobile-tab" onclick="switchMobileTab('client-food', this)">
+                        <span class="mobile-tab-icon">🍎</span><span>Food</span>
+                    </div>
+                    <div class="mobile-tab" onclick="switchMobileTab('client-workout', this)">
+                        <span class="mobile-tab-icon">💪</span><span>Workout</span>
+                    </div>
+                    <div class="mobile-tab" onclick="switchMobileTab('client-progress', this)">
+                        <span class="mobile-tab-icon">📈</span><span>Progress</span>
+                    </div>
+                    <div class="mobile-tab" onclick="switchMobileTab('client-profile', this)">
+                        <span class="mobile-tab-icon">👤</span><span>Profile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PANEL 2: TRAINER DASHBOARD -->
+        <!-- ========================================== -->
+        <div id="panel-trainer" class="panel">
+            <h2 class="mb-4">Trainer Dashboard (Ravi Kumar)</h2>
+
+            <div class="tabs-container mb-4">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('trainer', 'trainer-clients', this)">My Clients</div>
+                    <div class="tab" onclick="switchTab('trainer', 'trainer-detail', this)">Client Detail</div>
+                    <div class="tab" onclick="switchTab('trainer', 'trainer-assign', this)">Assign Plan</div>
+                    <div class="tab" onclick="switchTab('trainer', 'trainer-fees', this)">Fee Management</div>
+                </div>
+            </div>
+
+            <!-- My Clients -->
+            <div id="trainer-clients" class="tab-content active">
+                <div class="grid-4 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-lbl">Total Clients</div>
+                        <div class="stat-val">5</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Active</div>
+                        <div class="stat-val text-primary">4</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Fee Due</div>
+                        <div class="stat-val" style="color:var(--danger)">1</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Expiring Soon</div>
+                        <div class="stat-val" style="color:var(--warning)">1</div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:0; overflow:hidden;">
+                    <div class="client-list-item">
+                        <div class="client-info">
+                            <div class="avatar" style="width:40px;height:40px;font-size:1rem;">AR</div>
+                            <div>
+                                <div class="font-bold">Arjun Reddy <span class="badge badge-success ml-2">Active</span>
+                                </div>
+                                <div class="text-xs text-muted">Goal: Muscle Gain | Progress: 77% of target | Last:
+                                    Today</div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-outline"
+                                onclick="switchTab('trainer', 'trainer-detail', document.querySelectorAll('.tabs .tab')[1])">View</button>
+                            <button class="btn-primary" style="background:#25D366"
+                                onclick="showToast('Opening WhatsApp')">WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="client-list-item">
+                        <div class="client-info">
+                            <div class="avatar" style="width:40px;height:40px;font-size:1rem;background:#8b5cf6">PS
+                            </div>
+                            <div>
+                                <div class="font-bold">Priya Sharma <span class="badge badge-success ml-2">Active</span>
+                                </div>
+                                <div class="text-xs text-muted">Goal: Weight Loss | Progress: 82% of target | Last:
+                                    Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-outline">View</button>
+                            <button class="btn-primary" style="background:#25D366">WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="client-list-item" style="background:#FEF2F2">
+                        <div class="client-info">
+                            <div class="avatar" style="width:40px;height:40px;font-size:1rem;background:#f59e0b">KB
+                            </div>
+                            <div>
+                                <div class="font-bold">Kiran Babu <span class="badge badge-danger ml-2">Due ⚠️</span>
+                                </div>
+                                <div class="text-xs" style="color:var(--danger)">Fee due since: 5 days</div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-outline">View</button>
+                            <button class="btn-danger" onclick="showToast('Reminder sent to Kiran!')">Remind</button>
+                        </div>
+                    </div>
+                    <div class="client-list-item">
+                        <div class="client-info">
+                            <div class="avatar" style="width:40px;height:40px;font-size:1rem;background:#ec4899">SN
+                            </div>
+                            <div>
+                                <div class="font-bold">Sneha Nair <span class="badge badge-success ml-2">Active</span>
+                                </div>
+                                <div class="text-xs text-muted">Goal: Weight Loss | Progress: 91% of target | Last:
+                                    Today</div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-outline">View</button>
+                            <button class="btn-primary" style="background:#25D366">WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="client-list-item" style="background:#FFFBEB">
+                        <div class="client-info">
+                            <div class="avatar" style="width:40px;height:40px;font-size:1rem;background:#64748b">RD
+                            </div>
+                            <div>
+                                <div class="font-bold">Rohit Das <span class="badge badge-warning ml-2">Expiring</span>
+                                </div>
+                                <div class="text-xs" style="color:var(--warning)">Expires in: 3 days</div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-outline">View</button>
+                            <button class="btn-primary" onclick="showExtendModal('Rohit Das')">Extend</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Detail -->
+            <div id="trainer-detail" class="tab-content">
+                <div class="card flex-between">
+                    <div class="client-info">
+                        <div class="avatar avatar-lg" style="margin:0; width:60px; height:60px; font-size:1.5rem;">AR
+                        </div>
+                        <div>
+                            <h2 style="margin:0">Arjun Reddy</h2>
+                            <div class="text-sm text-muted">Muscle Gain • 23 yrs • 72kg • 175cm</div>
+                            <div class="mt-1"><span class="badge badge-success">Active Subscription</span></div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-outline" onclick="showToast('Calling...')">📞 Call</button>
+                        <button class="btn-primary" style="background:#25D366" onclick="showToast('WhatsApp...')">💬
+                            WhatsApp</button>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="mb-3">Today's Nutrition</h3>
+                        <div class="progress-label"><span>Calories</span><span>1840 / 2400 kcal</span></div>
+                        <div class="progress-container">
+                            <div class="progress-bar bg-primary" style="width: 76%"></div>
+                        </div>
+
+                        <div class="progress-label mt-2"><span>Protein</span><span>142g / 180g</span></div>
+                        <div class="progress-container">
+                            <div class="progress-bar bg-info" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="mb-3">7-Day Consistency</h3>
+                        <div class="chart-container" style="height: 100px; padding-top:0; border:none">
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar bg-primary" style="height: 80%"></div>
+                            </div>
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar bg-primary" style="height: 85%"></div>
+                            </div>
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar bg-primary" style="height: 90%"></div>
+                            </div>
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar bg-warning" style="height: 60%"></div>
+                            </div>
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar bg-primary" style="height: 88%"></div>
+                            </div>
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar bg-danger" style="height: 100%"></div>
+                            </div>
+                            <div class="chart-bar-wrapper">
+                                <div class="chart-bar bg-primary" style="height: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2 mt-3">
+                    <div class="card">
+                        <div class="flex-between mb-3">
+                            <h3>Assigned Diet Plan</h3>
+                            <button class="btn-outline text-xs"
+                                onclick="switchTab('trainer', 'trainer-assign', document.querySelectorAll('.tabs .tab')[2])">Edit</button>
+                        </div>
+                        <p class="text-sm"><b>Target:</b> 2400 kcal, 180g P, 300g C, 80g F</p>
+                        <div class="text-sm text-muted">Meals: Breakfast (Oats), Lunch (Chicken), Snack (Whey), Dinner
+                            (Paneer)</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex-between mb-3">
+                            <h3>Assigned Workout</h3>
+                            <button class="btn-outline text-xs"
+                                onclick="switchTab('trainer', 'trainer-assign', document.querySelectorAll('.tabs .tab')[2])">Edit</button>
+                        </div>
+                        <p class="text-sm"><b>Split:</b> 6-Day Push/Pull/Legs variation</p>
+                        <div class="text-sm text-muted">Focus on progressive overload on compound movements.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assign Plan -->
+            <div id="trainer-assign" class="tab-content">
+                <div class="card">
+                    <div class="grid-2 mb-4">
+                        <div>
+                            <label class="font-bold text-sm mb-1 block">Select Client</label>
+                            <select>
+                                <option>Arjun Reddy</option>
+                                <option>Priya Sharma</option>
+                                <option>Sneha Nair</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-bold text-sm mb-1 block">Plan Type</label>
+                            <select id="plan-type-toggle" onchange="togglePlanForm()">
+                                <option value="diet">Diet Plan</option>
+                                <option value="workout">Workout Plan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Diet Form -->
+                    <div id="diet-plan-form">
+                        <h3 class="mb-3">Build Diet Plan</h3>
+                        <div class="grid-4">
+                            <input type="text" placeholder="Meal Name (e.g. Breakfast)">
+                            <input type="number" placeholder="Calories (kcal)">
+                            <input type="number" placeholder="Protein (g)">
+                            <button class="btn-secondary" onclick="showToast('Meal added to preview')">Add Meal</button>
+                        </div>
+                        <div class="p-4 mt-3 mb-4"
+                            style="background:#F9FAFB; border: 1px dashed var(--border); border-radius: 8px;">
+                            <h4 class="text-sm mb-2 text-muted">Preview</h4>
+                            <div class="text-sm text-center text-muted">Add meals to see preview...</div>
+                        </div>
+                    </div>
+
+                    <!-- Workout Form -->
+                    <div id="workout-plan-form" class="hide">
+                        <h3 class="mb-3">Build Workout Plan</h3>
+                        <div class="grid-4">
+                            <select>
+                                <option>Monday</option>
+                                <option>Tuesday</option>
+                                <option>Wednesday</option>
+                            </select>
+                            <input type="text" placeholder="Exercise Name">
+                            <input type="text" placeholder="Sets x Reps (e.g. 3x12)">
+                            <button class="btn-secondary" onclick="showToast('Exercise added to preview')">Add
+                                Exercise</button>
+                        </div>
+                        <div class="p-4 mt-3 mb-4"
+                            style="background:#F9FAFB; border: 1px dashed var(--border); border-radius: 8px;">
+                            <h4 class="text-sm mb-2 text-muted">Preview</h4>
+                            <div class="text-sm text-center text-muted">Add exercises to see preview...</div>
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <button class="btn-primary" onclick="showToast('Plan assigned successfully!')">Assign to
+                            Client</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fee Management -->
+            <div id="trainer-fees" class="tab-content">
+                <div class="card table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Plan</th>
+                                <th>Start Date</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trainer-fee-tbody">
+                            <tr>
+                                <td>
+                                    <div class="font-bold">Arjun Reddy</div>
+                                </td>
+                                <td>Yearly</td>
+                                <td>01 Jul 2024</td>
+                                <td>30 Jun 2025</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td><button class="btn-secondary text-xs" disabled>None</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="font-bold">Priya Sharma</div>
+                                </td>
+                                <td>Monthly</td>
+                                <td>15 Jun 2024</td>
+                                <td>15 Jul 2024</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td><button class="btn-secondary text-xs" disabled>None</button></td>
+                            </tr>
+                            <tr style="background:#FEF2F2">
+                                <td>
+                                    <div class="font-bold">Kiran Babu</div>
+                                </td>
+                                <td>Monthly</td>
+                                <td>01 May 2024</td>
+                                <td>01 Jun 2024</td>
+                                <td id="kiran-status"><span class="badge badge-danger">Due</span></td>
+                                <td id="kiran-actions">
+                                    <div class="action-buttons">
+                                        <button class="btn-primary text-xs"
+                                            onclick="markPaid(this, 'kiran-status', 'kiran-actions')">Mark Paid</button>
+                                        <button class="btn-danger text-xs"
+                                            onclick="showToast('Reminder sent to Kiran!')">Remind</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr style="background:#FFFBEB">
+                                <td>
+                                    <div class="font-bold">Rohit Das</div>
+                                </td>
+                                <td>Quarterly</td>
+                                <td>06 Mar 2024</td>
+                                <td>06 Jun 2024</td>
+                                <td><span class="badge badge-warning">Expiring</span></td>
+                                <td><button class="btn-primary text-xs"
+                                        onclick="showExtendModal('Rohit Das')">Extend</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PANEL 3: ADMIN DASHBOARD -->
+        <!-- ========================================== -->
+        <div id="panel-admin" class="panel">
+            <div class="flex-between mb-4">
+                <h2>Admin Dashboard</h2>
+                <div class="font-bold text-primary">PowerZone Gym, Guntur</div>
+            </div>
+
+            <div class="tabs-container mb-4">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('admin', 'admin-overview', this)">Overview</div>
+                    <div class="tab" onclick="switchTab('admin', 'admin-trainers', this)">Manage Trainers</div>
+                    <div class="tab" onclick="switchTab('admin', 'admin-clients', this)">Manage Clients</div>
+                    <div class="tab" onclick="switchTab('admin', 'admin-subs', this)">Subscriptions</div>
+                    <div class="tab" onclick="switchTab('admin', 'admin-settings', this)">Gym Settings</div>
+                </div>
+            </div>
+
+            <!-- Overview -->
+            <div id="admin-overview" class="tab-content active">
+                <div class="grid-4 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-lbl">Total Members</div>
+                        <div class="stat-val">47</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Active Members</div>
+                        <div class="stat-val text-primary">41</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Total Trainers</div>
+                        <div class="stat-val">3</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Monthly Revenue</div>
+                        <div class="stat-val text-primary">₹94,000</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Fee Due</div>
+                        <div class="stat-val" style="color:var(--danger)">6</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Expiring Soon</div>
+                        <div class="stat-val" style="color:var(--warning)">4</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="mb-3">Recent Activity</h3>
+                        <div class="checklist-item">
+                            <div>
+                                <div class="font-bold text-sm">Arjun Reddy logged lunch</div>
+                                <div class="text-xs text-muted">2 min ago</div>
+                            </div>
+                        </div>
+                        <div class="checklist-item">
+                            <div>
+                                <div class="font-bold text-sm">Priya Sharma completed workout</div>
+                                <div class="text-xs text-muted">1 hr ago</div>
+                            </div>
+                        </div>
+                        <div class="checklist-item">
+                            <div>
+                                <div class="font-bold text-sm text-danger" style="color:var(--danger)">Kiran Babu's fee
+                                    overdue</div>
+                                <div class="text-xs text-muted">5 days</div>
+                            </div>
+                        </div>
+                        <div class="checklist-item">
+                            <div>
+                                <div class="font-bold text-sm text-primary">New member added: Rohit Das</div>
+                                <div class="text-xs text-muted">Yesterday</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card flex-center flex-wrap" style="text-align:center;">
+                        <div class="avatar avatar-lg"
+                            style="width:100px; height:100px; font-size: 3rem; background: #334155;">⚡</div>
+                        <div>
+                            <h2>PowerZone Gym</h2>
+                            <p>Administrator View</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Trainers -->
+            <div id="admin-trainers" class="tab-content">
+                <div class="flex-between mb-4">
+                    <h3>Trainers List</h3>
+                    <button class="btn-primary" onclick="showAddTrainerForm()">+ Add Trainer</button>
+                </div>
+
+                <div id="add-trainer-form" class="card hide mb-4" style="border: 2px solid var(--primary);">
+                    <h4 class="mb-3">Add New Trainer</h4>
+                    <div class="grid-3 mb-3">
+                        <input type="text" id="t-name" placeholder="Full Name">
+                        <input type="text" id="t-phone" placeholder="Phone Number">
+                        <input type="text" id="t-spec" placeholder="Speciality">
+                    </div>
+                    <div class="text-right">
+                        <button class="btn-secondary mr-2"
+                            onclick="document.getElementById('add-trainer-form').classList.add('hide')">Cancel</button>
+                        <button class="btn-primary" onclick="submitTrainer()">Add Trainer</button>
+                    </div>
+                </div>
+
+                <div class="grid-3" id="trainer-cards-container">
+                    <div class="card">
+                        <div class="flex-between mb-2">
+                            <div class="font-bold text-lg">Ravi Kumar</div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="text-sm text-muted mb-3">Speciality: Strength & Hypertrophy</div>
+                        <div class="text-sm font-bold mb-3">5 Clients</div>
+                        <div class="flex-between">
+                            <button class="btn-outline text-xs">View Clients</button>
+                            <button class="btn-danger text-xs">Remove</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="flex-between mb-2">
+                            <div class="font-bold text-lg">Meena Iyer</div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="text-sm text-muted mb-3">Speciality: Weight Loss & Cardio</div>
+                        <div class="text-sm font-bold mb-3">8 Clients</div>
+                        <div class="flex-between">
+                            <button class="btn-outline text-xs">View Clients</button>
+                            <button class="btn-danger text-xs">Remove</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="flex-between mb-2">
+                            <div class="font-bold text-lg">Suresh Babu</div>
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <div class="text-sm text-muted mb-3">Speciality: General Fitness</div>
+                        <div class="text-sm font-bold mb-3">4 Clients</div>
+                        <div class="flex-between">
+                            <button class="btn-outline text-xs">View Clients</button>
+                            <button class="btn-danger text-xs">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Clients -->
+            <div id="admin-clients" class="tab-content">
+                <div class="flex-between mb-4">
+                    <input type="text" placeholder="Search clients..." style="max-width: 300px; margin:0;"
+                        oninput="showToast('Searching...')">
+                    <button class="btn-primary" onclick="showAddClientForm()">+ Add Client</button>
+                </div>
+
+                <div id="add-client-form" class="card hide mb-4" style="border: 2px solid var(--primary);">
+                    <h4 class="mb-3">Add New Client</h4>
+                    <div class="grid-4 mb-3">
+                        <input type="text" id="c-name" placeholder="Full Name">
+                        <input type="text" id="c-phone" placeholder="Phone">
+                        <input type="number" id="c-age" placeholder="Age">
+                        <input type="number" id="c-weight" placeholder="Weight (kg)">
+                    </div>
+                    <div class="grid-4 mb-3">
+                        <input type="number" id="c-height" placeholder="Height (cm)">
+                        <select id="c-goal">
+                            <option>Muscle Gain</option>
+                            <option>Weight Loss</option>
+                            <option>Bulking</option>
+                        </select>
+                        <select id="c-trainer">
+                            <option>Ravi Kumar</option>
+                            <option>Meena Iyer</option>
+                            <option>Suresh Babu</option>
+                        </select>
+                        <select id="c-plan">
+                            <option>Monthly</option>
+                            <option>Quarterly</option>
+                            <option>Yearly</option>
+                        </select>
+                    </div>
+                    <div class="text-right">
+                        <button class="btn-secondary mr-2"
+                            onclick="document.getElementById('add-client-form').classList.add('hide')">Cancel</button>
+                        <button class="btn-primary" onclick="submitClient()">Add Client</button>
+                    </div>
+                </div>
+
+                <div class="card table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Trainer</th>
+                                <th>Goal</th>
+                                <th>Status</th>
+                                <th>Expiry</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-clients-tbody">
+                            <tr>
+                                <td>Arjun Reddy</td>
+                                <td>Ravi</td>
+                                <td>Muscle Gain</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>30 Jun</td>
+                                <td>
+                                    <div class="action-buttons"><button class="btn-outline text-xs">Edit</button><button
+                                            class="btn-danger text-xs">Revoke</button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Priya Sharma</td>
+                                <td>Meena</td>
+                                <td>Weight Loss</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>15 Jul</td>
+                                <td>
+                                    <div class="action-buttons"><button class="btn-outline text-xs">Edit</button><button
+                                            class="btn-danger text-xs">Revoke</button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Kiran Babu</td>
+                                <td>Ravi</td>
+                                <td>Bulking</td>
+                                <td><span class="badge badge-danger">Due</span></td>
+                                <td>1 Jun</td>
+                                <td>
+                                    <div class="action-buttons"><button class="btn-outline text-xs">Edit</button><button
+                                            class="btn-primary text-xs"
+                                            onclick="showExtendModal('Kiran Babu')">Extend</button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sneha Nair</td>
+                                <td>Meena</td>
+                                <td>Weight Loss</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>20 Jul</td>
+                                <td>
+                                    <div class="action-buttons"><button class="btn-outline text-xs">Edit</button><button
+                                            class="btn-danger text-xs">Revoke</button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Rohit Das</td>
+                                <td>Ravi</td>
+                                <td>Muscle Gain</td>
+                                <td><span class="badge badge-warning">Expiring</span></td>
+                                <td>6 Jun</td>
+                                <td>
+                                    <div class="action-buttons"><button class="btn-outline text-xs">Edit</button><button
+                                            class="btn-primary text-xs"
+                                            onclick="showExtendModal('Rohit Das')">Extend</button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Anjali Rao</td>
+                                <td>Suresh</td>
+                                <td>Bulking</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>10 Aug</td>
+                                <td>
+                                    <div class="action-buttons"><button class="btn-outline text-xs">Edit</button><button
+                                            class="btn-danger text-xs">Revoke</button></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Subscriptions -->
+            <div id="admin-subs" class="tab-content">
+                <div class="card mb-4 flex-between">
+                    <div class="flex gap-4">
+                        <div class="text-center">
+                            <div>Active</div>
+                            <div class="font-bold text-lg text-primary">41</div>
+                        </div>
+                        <div class="text-center">
+                            <div>Due</div>
+                            <div class="font-bold text-lg text-danger" style="color:var(--danger)">6</div>
+                        </div>
+                        <div class="text-center">
+                            <div>Expired</div>
+                            <div class="font-bold text-lg">0</div>
+                        </div>
+                        <div class="text-center">
+                            <div>Expiring</div>
+                            <div class="font-bold text-lg text-warning" style="color:var(--warning)">4</div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="showToast('Reminders sent to 6 clients!')">Send All
+                        Reminders</button>
+                </div>
+
+                <div class="mb-3 flex gap-2">
+                    <button class="btn-primary text-xs" onclick="filterSubs('all')">All</button>
+                    <button class="btn-outline text-xs" onclick="filterSubs('Active')">Active</button>
+                    <button class="btn-outline text-xs" onclick="filterSubs('Due')">Due</button>
+                    <button class="btn-outline text-xs" onclick="filterSubs('Expiring')">Expiring</button>
+                </div>
+
+                <div class="card table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Plan</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subs-tbody">
+                            <tr data-status="Active">
+                                <td>Arjun Reddy</td>
+                                <td>Yearly</td>
+                                <td>₹12,000</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>-</td>
+                            </tr>
+                            <tr data-status="Due">
+                                <td>Kiran Babu</td>
+                                <td>Monthly</td>
+                                <td>₹1,500</td>
+                                <td><span class="badge badge-danger">Due</span></td>
+                                <td><button class="btn-outline text-xs"
+                                        onclick="showToast('Reminder sent')">Remind</button></td>
+                            </tr>
+                            <tr data-status="Expiring">
+                                <td>Rohit Das</td>
+                                <td>Quarterly</td>
+                                <td>₹4,000</td>
+                                <td><span class="badge badge-warning">Expiring</span></td>
+                                <td><button class="btn-primary text-xs"
+                                        onclick="showExtendModal('Rohit Das')">Extend</button></td>
+                            </tr>
+                            <tr data-status="Active">
+                                <td>Priya Sharma</td>
+                                <td>Monthly</td>
+                                <td>₹1,500</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>-</td>
+                            </tr>
+                            <tr data-status="Active">
+                                <td>Sneha Nair</td>
+                                <td>Yearly</td>
+                                <td>₹12,000</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>-</td>
+                            </tr>
+                            <tr data-status="Due">
+                                <td>Rahul Verma (Dummy)</td>
+                                <td>Monthly</td>
+                                <td>₹1,500</td>
+                                <td><span class="badge badge-danger">Due</span></td>
+                                <td><button class="btn-outline text-xs"
+                                        onclick="showToast('Reminder sent')">Remind</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Gym Settings -->
+            <div id="admin-settings" class="tab-content">
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="mb-4">Gym Information</h3>
+                        <label class="text-sm font-bold block mb-1">Gym Name</label>
+                        <input type="text" value="PowerZone Gym">
+
+                        <label class="text-sm font-bold block mb-1">Location</label>
+                        <input type="text" value="Guntur, Andhra Pradesh">
+
+                        <label class="text-sm font-bold block mb-1">Contact Number</label>
+                        <input type="text" value="+91 98765 43210">
+
+                        <label class="text-sm font-bold block mb-1">About Text</label>
+                        <textarea
+                            rows="4">Premier fitness destination in Guntur equipped with modern machines and expert trainers.</textarea>
+
+                        <button class="btn-primary mt-2" onclick="showToast('Settings saved!')">Save Changes</button>
+                    </div>
+
+                    <div class="card" style="background: var(--primary); color: white;">
+                        <h3 style="color:white">Franchise FitTrack Pro</h3>
+                        <p style="color:#e2e8f0" class="mt-3">Interested in franchising FitTrack Pro?</p>
+                        <p style="color:#e2e8f0">Contact us to bring this custom branded app experience to your gym
+                            network.</p>
+                        <div class="mt-4 p-3" style="background:rgba(255,255,255,0.1); border-radius:8px;">
+                            <div class="font-bold">Current License:</div>
+                            <div>PowerZone Guntur (1 Branch)</div>
+                            <div class="text-xs mt-2">Valid till Dec 2025</div>
+                        </div>
+                        <button class="btn-secondary mt-4 w-100" style="width:100%; color:var(--primary)"
+                            onclick="showToast('Contact request sent to FitTrack Pro team.')">Contact Sales / Edit
+                            Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXTEND MODAL -->
+    <div id="extend-modal" class="modal-overlay">
+        <div class="modal">
+            <h3 class="mb-3">Extend Subscription</h3>
+            <p class="text-sm text-muted mb-4">Select plan duration to extend for <strong id="modal-client-name"
+                    class="text-primary"></strong>.</p>
+
+            <div class="flex-column gap-2 mb-4">
+                <label class="flex items-center gap-2 p-3"
+                    style="border:1px solid var(--border); border-radius:6px; cursor:pointer;">
+                    <input type="radio" name="ext-plan" checked>
+                    <span>+1 Month (₹1,500)</span>
+                </label>
+                <label class="flex items-center gap-2 p-3 mt-2"
+                    style="border:1px solid var(--border); border-radius:6px; cursor:pointer;">
+                    <input type="radio" name="ext-plan">
+                    <span>+3 Months (₹4,000)</span>
+                </label>
+                <label class="flex items-center gap-2 p-3 mt-2"
+                    style="border:1px solid var(--border); border-radius:6px; cursor:pointer;">
+                    <input type="radio" name="ext-plan">
+                    <span>+1 Year (₹12,000)</span>
+                </label>
+            </div>
+
+            <div class="flex-between">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmExtend()">Confirm Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+        // Panel Switching
+        function switchPanel(panelId, btnElement) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+            document.querySelectorAll('#main-nav .nav-btn').forEach(b => b.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+        }
+
+        // Generic Tab Switching
+        function switchTab(context, tabId, tabElement) {
+            // Hide all contents in this context
+            document.querySelectorAll(`[id^="${context}-"]`).forEach(el => {
+                if (el.classList.contains('tab-content')) el.classList.remove('active');
+            });
+            // Remove active class from tabs in this context's container
+            tabElement.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+            // Activate target
+            document.getElementById(tabId).classList.add('active');
+            tabElement.classList.add('active');
+        }
+
+        // Mobile specific tab switching
+        function switchMobileTab(tabId, tabElement) {
+            document.querySelectorAll('#panel-client .tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.mobile-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            tabElement.classList.add('active');
+        }
+
+        // Interactions
+
+        // Water tracking
+        document.querySelectorAll('.glass').forEach(glass => {
+            glass.addEventListener('click', function () {
+                this.classList.toggle('filled');
+                let filledCount = document.querySelectorAll('.glass.filled').length;
+                document.querySelector('.badge-info').innerText = `${filledCount}/8 Glasses`;
+            });
+        });
+
+        // Checklists
+        function toggleCheck(btn) {
+            if (btn.classList.contains('done')) {
+                btn.classList.remove('done');
+                btn.innerText = 'Mark Done';
+            } else {
+                btn.classList.add('done');
+                btn.innerText = 'Done ✓';
+            }
+        }
+
+        // Accordions
+        function toggleAccordion(header) {
+            const accordion = header.parentElement;
+            accordion.classList.toggle('open');
+        }
+
+        // Food Search logic
+        const dummyFoods = [
+            { name: "Chicken Breast", cal: 165, pro: 31, qty: "100g" },
+            { name: "Brown Rice", cal: 216, pro: 5, qty: "100g" },
+            { name: "Paneer", cal: 265, pro: 18, qty: "100g" },
+            { name: "Oats", cal: 389, pro: 17, qty: "100g" },
+            { name: "Banana", cal: 89, pro: 1.1, qty: "100g" }
+        ];
+
+        function showFoodSearch() {
+            document.getElementById('food-search-area').classList.remove('hide');
+            document.getElementById('food-ai-area').classList.add('hide');
+            document.getElementById('food-search-results').style.display = 'block';
+            filterFood();
+        }
+
+        function filterFood() {
+            const input = document.getElementById('food-search-input').value.toLowerCase();
+            const resultsArea = document.getElementById('food-search-results');
+            resultsArea.innerHTML = '';
+
+            const filtered = dummyFoods.filter(f => f.name.toLowerCase().includes(input));
+
+            if (filtered.length === 0) {
+                resultsArea.innerHTML = '<div class="p-3 text-sm text-muted">No results found</div>';
+                return;
+            }
+
+            filtered.forEach(f => {
+                const div = document.createElement('div');
+                div.className = 'search-item';
+                div.innerHTML = `
+                <div><div class="font-bold">${f.name}</div><div class="text-xs text-muted">Per ${f.qty}</div></div>
+                <div class="text-right"><div class="text-sm font-bold">${f.cal} kcal</div><div class="text-xs text-primary">${f.pro}g P</div></div>
+            `;
+                div.onclick = () => {
+                    document.getElementById('food-search-input').value = f.name;
+                    resultsArea.style.display = 'none';
+                    showToast(`${f.name} selected. Add to log.`);
+                };
+                resultsArea.appendChild(div);
+            });
+        }
+
+        function showFoodPhoto() {
+            document.getElementById('food-search-area').classList.add('hide');
+            const aiArea = document.getElementById('food-ai-area');
+            aiArea.classList.remove('hide');
+            document.getElementById('ai-title').innerText = "AI detected: Idli (2 pieces)";
+            document.getElementById('ai-desc').innerHTML = "Calories: <b>156 kcal</b> | Protein: <b>4g</b> | Carbs: <b>32g</b>";
+        }
+
+        function showFoodScan() {
+            document.getElementById('food-search-area').classList.add('hide');
+            const aiArea = document.getElementById('food-ai-area');
+            aiArea.classList.remove('hide');
+            document.getElementById('ai-title').innerText = "Barcode scanned: Amul Whey Protein";
+            document.getElementById('ai-desc').innerHTML = "Calories: <b>120 kcal</b> | Protein: <b>24g</b> | Carbs: <b>3g</b>";
+        }
+
+        function addLoggedFood() {
+            showToast("Food added to today's log!");
+            document.getElementById('food-ai-area').classList.add('hide');
+        }
+
+        // Trainer Form Toggle
+        function togglePlanForm() {
+            const type = document.getElementById('plan-type-toggle').value;
+            if (type === 'diet') {
+                document.getElementById('diet-plan-form').classList.remove('hide');
+                document.getElementById('workout-plan-form').classList.add('hide');
+            } else {
+                document.getElementById('diet-plan-form').classList.add('hide');
+                document.getElementById('workout-plan-form').classList.remove('hide');
+            }
+        }
+
+        // Fee Management Action
+        function markPaid(btnElement, statusId, actionsId) {
+            document.getElementById(statusId).innerHTML = '<span class="badge badge-success">Active</span>';
+            document.getElementById(actionsId).innerHTML = '<button class="btn-secondary text-xs" disabled>None</button>';
+            btnElement.parentElement.parentElement.parentElement.style.background = 'transparent';
+            showToast("Payment recorded successfully!");
+        }
+
+        // Modal Logic
+        function showExtendModal(clientName) {
+            document.getElementById('modal-client-name').innerText = clientName;
+            document.getElementById('extend-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('extend-modal').style.display = 'none';
+        }
+
+        function confirmExtend() {
+            showToast("Subscription extended successfully!");
+            closeModal();
+        }
+
+        // Admin Add Forms
+        function showAddTrainerForm() {
+            document.getElementById('add-trainer-form').classList.remove('hide');
+        }
+
+        function submitTrainer() {
+            const name = document.getElementById('t-name').value || "New Trainer";
+            const spec = document.getElementById('t-spec').value || "General";
+
+            const html = `
+        <div class="card" style="animation: fadeIn 0.5s;">
+            <div class="flex-between mb-2">
+                <div class="font-bold text-lg">${name}</div>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <div class="text-sm text-muted mb-3">Speciality: ${spec}</div>
+            <div class="text-sm font-bold mb-3">0 Clients</div>
+            <div class="flex-between">
+                <button class="btn-outline text-xs">View Clients</button>
+                <button class="btn-danger text-xs">Remove</button>
+            </div>
+        </div>`;
+
+            document.getElementById('trainer-cards-container').insertAdjacentHTML('beforeend', html);
+            document.getElementById('add-trainer-form').classList.add('hide');
+            showToast("Trainer Added!");
+            // reset form
+            document.getElementById('t-name').value = '';
+            document.getElementById('t-phone').value = '';
+            document.getElementById('t-spec').value = '';
+        }
+
+        function showAddClientForm() {
+            document.getElementById('add-client-form').classList.remove('hide');
+        }
+
+        function submitClient() {
+            const name = document.getElementById('c-name').value || "New Client";
+            const trainer = document.getElementById('c-trainer').value.split(' ')[0];
+            const goal = document.getElementById('c-goal').value;
+
+            const html = `
+        <tr style="animation: fadeIn 0.5s;">
+            <td>${name}</td><td>${trainer}</td><td>${goal}</td>
+            <td><span class="badge badge-success">Active</span></td><td>Pending</td>
+            <td><div class="action-buttons"><button class="btn-outline text-xs">Edit</button><button class="btn-danger text-xs">Revoke</button></div></td>
+        </tr>`;
+
+            document.getElementById('admin-clients-tbody').insertAdjacentHTML('beforeend', html);
+            document.getElementById('add-client-form').classList.add('hide');
+            showToast("Client Added!");
+        }
+
+        // Subscription Filter
+        function filterSubs(status) {
+            const rows = document.querySelectorAll('#subs-tbody tr');
+            rows.forEach(row => {
+                if (status === 'all') {
+                    row.style.display = 'table-row';
+                } else {
+                    if (row.dataset.status === status) {
+                        row.style.display = 'table-row';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+
+            // update button active states visually
+            const btns = event.target.parentElement.querySelectorAll('button');
+            btns.forEach(b => {
+                b.className = 'btn-outline text-xs';
+            });
+            event.target.className = 'btn-primary text-xs';
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-success';
+            toast.innerHTML = `<span>✅</span> <span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            // Trigger reflow
+            void toast.offsetWidth;
+
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+</body>
+
+</html>
